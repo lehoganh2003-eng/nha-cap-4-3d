@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ Mặt bằng &amp; Thông số Kỹ thuật — Nhà cấp 4 (5.0×10.0×5.1m)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .toolbar {
+      max-width: 1080px;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+    .btn:hover { opacity: 0.92; }
+    .sheet {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 26px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+    header h1 { font-size: 20px; letter-spacing: 0.2px; }
+    header p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .meta-box {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex-shrink: 0;
+    }
+    .meta-box div { white-space: nowrap; }
+    .meta-box strong { color: var(--ink); }
+    .plan-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafbfc;
+      margin-bottom: 18px;
+    }
+    .plan-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 13px; height: 13px; border-radius: 3px; display: inline-block; border: 1px solid rgba(15,23,42,0.25); }
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 18px 0 8px;
+      border-left: 4px solid var(--accent);
+      padding-left: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr.total td { background: #f1f5f9; font-weight: 700; }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
+    .note ul { padding-left: 18px; margin-top: 4px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header { flex-direction: column; }
+      .meta-box { text-align: left; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 10px 14px; max-width: 100%; }
+      h2 { break-after: avoid; }
+      table, .plan-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Hồ sơ kỹ thuật sơ bộ</strong> — đồng bộ tọa độ 1:1 với <code>Drawing1.dwg</code></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">In / Lưu PDF</button>
+      <a class="btn" href="./so-do-bo-tri-tong-the.dxf" download="so-do-bo-tri-tong-the.dxf">Tải file CAD (.DXF)</a>
+      <a class="btn" href="./index.html">Mở lại mô hình 3D</a>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <div>
+        <h1>SƠ ĐỒ BỐ TRÍ TỔNG THỂ &amp; BẢNG THÔNG SỐ KỸ THUẬT</h1>
+        <p>Công trình: Nhà cấp 4 hiện đại (5.00 × 10.00 × 5.10 m) — Sân bê tông trắng — Mái che Ford Ranger Raptor — Góc thư giãn &amp; hồ cá koi</p>
+      </div>
+      <div class="meta-box">
+        <div>Nguồn tọa độ: <strong>Drawing1.dwg</strong> (mm)</div>
+        <div>Khuôn viên: <strong>15.04 m × 19.48 m</strong> (~293 m²)</div>
+        <div>Đơn vị bản vẽ: <strong>mm / m</strong> • Hướng Bắc lên trên</div>
+      </div>
+    </header>
+
+    <div class="plan-wrap">
+      <svg viewBox="-1200 -400 20800 25300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ bố trí tổng thể 2D tỷ lệ chuẩn CAD">
+        <defs>
+          <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#d97706"/>
+          </marker>
+        </defs>
+
+        <!-- North Road -->
+        <polygon points="-585.4,-4164.9 18414.6,-4164.9 18414.6,2035.1 -585.4,2035.1" fill="#e2e8f0" stroke="#94a3b8" stroke-width="35" stroke-dasharray="220 140"/>
+        <text x="8915" y="1050" text-anchor="middle" font-size="360" font-weight="700" fill="#475569">ĐƯỜNG BẮC (LỐI VÀO CHÍNH)</text>
+
+        <!-- Compound white concrete yard -->
+        <polygon points="1393.4,2536.9 16435.8,2536.9 16435.8,22013.3 1393.4,22013.3" fill="#f8fafc" stroke="#0f172a" stroke-width="110"/>
+
+        <!-- Main Gate -->
+        <polygon points="1927.9,2316.9 2367.9,2316.9 2367.9,2756.9 1927.9,2756.9" fill="#ea580c" stroke="#7c2d12" stroke-width="35"/>
+        <polygon points="5634.6,2316.9 6074.6,2316.9 6074.6,2756.9 5634.6,2756.9" fill="#ea580c" stroke="#7c2d12" stroke-width="35"/>
+        <polygon points="2367.9,2496.9 3981.3,2496.9 3981.3,2576.9 2367.9,2576.9" fill="#334155"/>
+        <polygon points="4021.3,2496.9 5634.6,2496.9 5634.6,2576.9 4021.3,2576.9" fill="#334155"/>
+
+        <!-- Carport & Raptor -->
+        <polygon points="10014.6,2725.1 16214.6,2725.1 16214.6,7725.1 10014.6,7725.1" fill="#ede9fe" fill-opacity="0.78" stroke="#6d28d9" stroke-width="65"/>
+        <polygon points="10124.6,2835.1 10264.6,2835.1 10264.6,2975.1 10124.6,2975.1" fill="#1e293b"/>
+<polygon points="15964.6,2835.1 16104.6,2835.1 16104.6,2975.1 15964.6,2975.1" fill="#1e293b"/>
+<polygon points="10124.6,7475.1 10264.6,7475.1 10264.6,7615.1 10124.6,7615.1" fill="#1e293b"/>
+<polygon points="15964.6,7475.1 16104.6,7475.1 16104.6,7615.1 15964.6,7615.1" fill="#1e293b"/>
+        <polygon points="10584.6,3410.1 15944.6,3410.1 15944.6,5440.1 10584.6,5440.1" fill="#1e293b" stroke="#0f172a" stroke-width="40"/>
+        <polygon points="10684.6,3505.1 12184.6,3505.1 12184.6,5345.1 10684.6,5345.1" fill="#334155" stroke="#64748b" stroke-width="25"/>
+        <polygon points="12264.6,3525.1 14184.6,3525.1 14184.6,5325.1 12264.6,5325.1" fill="#0f172a" stroke="#94a3b8" stroke-width="25"/>
+        <text x="13264.6" y="4520.1" text-anchor="middle" font-size="270" font-weight="700" fill="#f8fafc">RAPTOR 5.36×2.03m</text>
+        <polygon points="13639.6,6085.1 15489.6,6085.1 15489.6,6765.1 13639.6,6765.1" fill="#b91c1c"/>
+        <polygon points="13639.6,6885.1 15489.6,6885.1 15489.6,7565.1 13639.6,7565.1" fill="#1d4ed8"/>
+        <text x="14564.6" y="7905.1" text-anchor="middle" font-size="240" font-weight="700" fill="#4c1d95" paint-order="stroke" stroke="#ede9fe" stroke-width="90">2 XE MÁY</text>
+        <text x="13114.6" y="3245.1" text-anchor="middle" font-size="300" font-weight="700" fill="#5b21b6">MÁI CHE XE 6.20 × 5.00 m</text>
+
+        <!-- Raptor drive-in curve -->
+        <polyline points="4004.6,-324.9 4002.5,-184.8 3997.0,-2.7 3989.2,213.8 3980.2,457.3 3971.2,720.2 3963.4,995.1 3957.8,1274.4 3955.7,1550.6 3958.2,1816.3 3966.4,2064.0 3981.5,2286.1 4004.6,2475.1 4031.9,2637.2 4059.8,2784.6 4089.5,2918.6 4122.4,3040.6 4159.9,3152.1 4203.4,3254.5 4254.1,3349.1 4313.5,3437.3 4382.9,3520.6 4463.7,3600.4 4557.1,3678.1 4664.6,3755.1 4787.8,3828.9 4926.1,3896.6 5077.8,3958.5 5241.3,4015.1 5414.8,4066.7 5596.5,4113.8 5784.8,4156.9 5978.0,4196.2 6174.2,4232.3 6371.9,4265.5 6569.3,4296.3 6764.6,4325.1 6966.1,4350.2 7180.9,4370.1 7405.6,4385.5 7636.8,4396.9 7871.2,4405.1 8105.2,4410.7 8335.7,4414.3 8559.1,4416.6 8772.0,4418.1 8971.2,4419.7 9153.2,4421.8 9314.6,4425.1 9458.0,4428.6 9588.6,4430.9 9707.2,4432.1 9814.6,4432.5 9911.6,4432.2 9999.0,4431.3 10077.5,4430.2 10148.0,4428.8 10211.1,4427.4 10267.8,4426.2 10318.7,4425.4 10364.6,4425.1" fill="none" stroke="#d97706" stroke-width="95" stroke-dasharray="360 220" marker-end="url(#arrowAmber)"/>
+        <text x="7200" y="3920" text-anchor="middle" font-size="265" font-weight="700" fill="#b45309" paint-order="stroke" stroke="#f8fafc" stroke-width="110">Lộ trình Raptor vào chuồng</text>
+        <text x="4001.3" y="1856.9" text-anchor="middle" font-size="320" font-weight="700" fill="#c2410c" paint-order="stroke" stroke="#e2e8f0" stroke-width="150">CỔNG LỚN: 3.71 m (lọt lòng 3.27 m)</text>
+
+        <!-- Main House (5.00 x 10.00 m) -->
+        <polygon points="7233.5,6576.5 3878.7,10934.9 2293.8,9714.9 5648.7,5356.6" fill="#cbd5e1" stroke="#334155" stroke-width="35"/>
+        <polygon points="7233.5,6576.5 4061.7,10697.1 2714.6,9660.2 5886.4,5539.6" fill="#94a3b8" stroke="#334155" stroke-width="30"/>
+        <polygon points="7233.5,6576.5 4244.7,10459.4 3135.3,9605.4 6124.1,5722.6" fill="#64748b" stroke="#0f172a" stroke-width="40"/>
+        <polygon points="11623.4,16202.2 11184.2,16772.8 9599.3,15552.8 10038.5,14982.3" fill="#cbd5e1" stroke="#334155" stroke-width="30"/>
+        <polygon points="11504.5,16110.7 11260.5,16427.7 9913.4,15390.7 10157.4,15073.8" fill="#94a3b8" stroke="#334155" stroke-width="30"/>
+        <polygon points="4214.2,10499.0 7264.0,6536.9 15188.3,12636.6 12138.4,16598.7" fill="#e0f2fe" stroke="#0369a1" stroke-width="80"/>
+        <line x1="11412.0" y1="9919.1" x2="8545.2" y2="13643.5" stroke="#0284c7" stroke-width="45" stroke-dasharray="180 120"/>
+        <line x1="9765.1" y1="12058.6" x2="13331.0" y2="14803.5" stroke="#0284c7" stroke-width="45" stroke-dasharray="180 120"/>
+        <line x1="6666.2" y1="7313.5" x2="4811.9" y2="9722.4" stroke="#dc2626" stroke-width="115"/>
+        <line x1="7582.0" y1="13091.4" x2="5680.2" y2="11627.5" stroke="#0284c7" stroke-width="105"/>
+        <line x1="11385.6" y1="16019.2" x2="10355.5" y2="15226.3" stroke="#dc2626" stroke-width="105"/>
+        <text x="9701.2" y="11487.8" text-anchor="middle" font-size="370" font-weight="700" fill="#0c4a6e" paint-order="stroke" stroke="#e0f2fe" stroke-width="170">NHÀ CHÍNH</text>
+        <text x="9701.2" y="11947.8" text-anchor="middle" font-size="320" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#e0f2fe" stroke-width="170">5.00 × 10.00 × H5.10 m</text>
+        <text x="4134.4" y="8511.0" text-anchor="middle" font-size="235" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="130">HIÊN 2.00 m | CỬA 3.04×2.38m</text>
+
+        <!-- Relaxation Zone & Koi Pond -->
+        <polygon points="2214.6,17225.1 8014.6,17225.1 8014.6,21425.1 2214.6,21425.1" fill="#d6b28f" stroke="#78350f" stroke-width="55"/>
+        <polygon points="2414.6,17625.1 6414.6,17625.1 6414.6,21025.1 2414.6,21025.1" fill="none" stroke="#1e293b" stroke-width="55" stroke-dasharray="220 120"/>
+        <polygon points="2894.6,19915.1 5434.6,19915.1 5434.6,20735.1 2894.6,20735.1" fill="#f8fafc" stroke="#334155" stroke-width="35"/>
+        <polygon points="2584.6,18435.1 3404.6,18435.1 3404.6,19915.1 2584.6,19915.1" fill="#f8fafc" stroke="#334155" stroke-width="35"/>
+        <polygon points="3994.6,18685.1 5134.6,18685.1 5134.6,19365.1 3994.6,19365.1" fill="#92400e" stroke="#451a03" stroke-width="25"/>
+        <polygon points="6914.6,18045.1 7554.6,18045.1 7554.6,18665.1 6914.6,18665.1" fill="#f8fafc" stroke="#334155" stroke-width="30"/>
+        <polygon points="6914.6,19885.1 7554.6,19885.1 7554.6,20505.1 6914.6,20505.1" fill="#f8fafc" stroke="#334155" stroke-width="30"/>
+        <polygon points="1764.6,17825.1 2144.6,17825.1 2144.6,20825.1 1764.6,20825.1" fill="#166534"/>
+        <polygon points="9854.6,15905.1 10474.6,15905.1 10474.6,16345.1 9854.6,16345.1" fill="#64748b" stroke="#334155" stroke-width="30"/>
+<polygon points="8754.6,16405.1 9374.6,16405.1 9374.6,16845.1 8754.6,16845.1" fill="#64748b" stroke="#334155" stroke-width="30"/>
+<polygon points="7654.6,16805.1 8274.6,16805.1 8274.6,17245.1 7654.6,17245.1" fill="#64748b" stroke="#334155" stroke-width="30"/>
+        <polygon points="8064.6,17725.1 10464.6,17725.1 10464.6,21125.1 8064.6,21125.1" fill="#475569" stroke="#0f172a" stroke-width="40"/>
+        <polygon points="8244.6,17905.1 10284.6,17905.1 10284.6,20945.1 8244.6,20945.1" fill="#38bdf8" fill-opacity="0.72" stroke="#0284c7" stroke-width="30"/>
+        <text x="4414.6" y="18325.1" text-anchor="middle" font-size="255" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#d6b28f" stroke-width="140">PERGOLA 4.00×3.40m</text>
+        <text x="5234.6" y="16965.1" text-anchor="middle" font-size="245" font-weight="700" fill="#451a03" paint-order="stroke" stroke="#f8fafc" stroke-width="120">SÀN GỖ 5.80×4.20m</text>
+        <text x="9264.6" y="19345.1" text-anchor="middle" font-size="240" font-weight="700" fill="#0c4a6e" paint-order="stroke" stroke="#bae6fd" stroke-width="100">HỒ CÁ</text>
+        <text x="9264.6" y="19685.1" text-anchor="middle" font-size="230" font-weight="700" fill="#0c4a6e" paint-order="stroke" stroke="#bae6fd" stroke-width="100">2.40×3.40m</text>
+
+        <!-- Key Dimension Lines -->
+        <!-- Yard South Width -->
+        <line x1="1393.4" y1="22863.3" x2="16435.8" y2="22863.3" stroke="#0f172a" stroke-width="45"/>
+        <line x1="1393.4" y1="22013.3" x2="1393.4" y2="23063.3" stroke="#64748b" stroke-width="30"/>
+        <line x1="16435.8" y1="22013.3" x2="16435.8" y2="23063.3" stroke="#64748b" stroke-width="30"/>
+        <text x="8914.6" y="23393.3" text-anchor="middle" font-size="380" font-weight="700" fill="#0f172a">15.04 m (15 042 mm)</text>
+
+        <!-- Yard East Depth -->
+        <line x1="17285.8" y1="2536.9" x2="17285.8" y2="22013.3" stroke="#0f172a" stroke-width="45"/>
+        <line x1="16435.8" y1="2536.9" x2="17485.8" y2="2536.9" stroke="#64748b" stroke-width="30"/>
+        <line x1="16435.8" y1="22013.3" x2="17485.8" y2="22013.3" stroke="#64748b" stroke-width="30"/>
+        <text x="17785.8" y="12275.1" text-anchor="middle" font-size="380" font-weight="700" fill="#0f172a" transform="rotate(90 17785.8 12275.1)">19.48 m (19 476 mm)</text>
+
+        <!-- North Setback 4.00m -->
+        <line x1="7664.0" y1="2536.9" x2="7664.0" y2="6536.9" stroke="#0284c7" stroke-width="50"/>
+        <text x="8084.0" y="4656.9" font-size="330" font-weight="700" fill="#0284c7" paint-order="stroke" stroke="#f8fafc" stroke-width="110">4.00 m</text>
+
+        <!-- House front 5.00m & side 10.00m -->
+        <line x1="4214.2" y1="10499.0" x2="7264.0" y2="6536.9" stroke="#0f172a" stroke-width="40"/>
+        <text x="5189.1" y="7998.0" text-anchor="middle" font-size="320" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#f8fafc" stroke-width="120">5.00 m</text>
+        <text x="11726.1" y="9106.7" text-anchor="middle" font-size="320" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#f8fafc" stroke-width="120">10.00 m</text>
+
+        <!-- Scale Bar (5 m, cleanly below 15.04 m dimension line) -->
+        <g transform="translate(1500, 24050)">
+          <line x1="0" y1="0" x2="5000" y2="0" stroke="#0f172a" stroke-width="60"/>
+          <rect x="0" y="-140" width="2000" height="140" fill="#0f172a"/>
+          <rect x="2000" y="-140" width="3000" height="140" fill="#fff" stroke="#0f172a" stroke-width="40"/>
+          <text x="0" y="380" font-size="280" fill="#334155">0</text>
+          <text x="2000" y="380" text-anchor="middle" font-size="280" fill="#334155">2 m</text>
+          <text x="5000" y="380" text-anchor="end" font-size="280" fill="#334155">5 m</text>
+        </g>
+
+        <!-- North Compass -->
+        <g transform="translate(18100, 2900)">
+          <circle cx="0" cy="0" r="820" fill="#fff" stroke="#0f172a" stroke-width="50"/>
+          <polygon points="0,-640 260,120 0,-60 -260,120" fill="#ea580c"/>
+          <polygon points="0,640 260,120 0,300 -260,120" fill="#94a3b8"/>
+          <text x="0" y="-920" text-anchor="middle" font-size="360" font-weight="700" fill="#0f172a">BẮC</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:#e0f2fe;border-color:#0369a1"></i> Nhà chính (5×10×5.1m)</span>
+        <span><i class="swatch" style="background:#ea580c"></i> Cổng lớn (3.71m)</span>
+        <span><i class="swatch" style="background:#ede9fe;border-color:#6d28d9"></i> Mái che Raptor (6.2×5.0m)</span>
+        <span><i class="swatch" style="background:#d6b28f;border-color:#78350f"></i> Sàn gỗ &amp; Pergola</span>
+        <span><i class="swatch" style="background:#38bdf8;border-color:#0284c7"></i> Hồ cá tiểu cảnh</span>
+        <span><i class="swatch" style="background:#dc2626"></i> Vị trí cửa đi chính/phụ</span>
+      </div>
+    </div>
+
+    <h2>1. Bảng thống kê kích thước &amp; diện tích các hạng mục</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Hạng mục</th>
+          <th style="width:23%">Kích thước (m / mm)</th>
+          <th style="width:12%;text-align:right">Diện tích</th>
+          <th>Ghi chú kỹ thuật &amp; vị trí</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Khuôn viên đất</strong></td>
+          <td>15.04 × 19.48 m<br><small>(15 042 × 19 476 mm)</small></td>
+          <td class="num">293.0 m²</td>
+          <td>Đúng nguyên bản <code>Drawing1.dwg</code>; sân đổ bê tông trắng dày 10–12 cm có lưới thép chịu tải Raptor.</td>
+        </tr>
+        <tr>
+          <td><strong>Tường rào bao quanh</strong></td>
+          <td>Chu vi trừ cổng: ~65.3 m dài</td>
+          <td class="num">Cao 1.80 m</td>
+          <td>Chân xây gạch 0.90 m + khung sắt hộp đứng 0.90 m, trụ cách ~3.2 m.</td>
+        </tr>
+        <tr>
+          <td><strong>Cổng chính (cổng lớn)</strong></td>
+          <td>Phủ bì <strong>3.71 m</strong> (3 707 mm)<br>Lọt lòng <strong>3.27 m</strong></td>
+          <td class="num">H<sub>cánh</sub> 1.96 m</td>
+          <td>Trụ 440×440 mm, lọt lòng dưới dầm 2.23 m. Khuyến nghị làm <strong>cổng trượt ngang</strong> hoặc mở rộng lên 3.8–4.0 m để Raptor ôm cua thoải mái.</td>
+        </tr>
+        <tr>
+          <td><strong>Nhà chính</strong></td>
+          <td><strong>5.00 × 10.00 m</strong><br>Cao mái <strong>5.10 m → 3.55 m</strong></td>
+          <td class="num">50.0 m²</td>
+          <td>Xoay chéo -127.59° theo CAD; góc trước-trái cách tường Bắc đúng <strong>4.00 m</strong>. Mái lệch lợp tôn sóng xám đậm, vươn diềm 0.48 m.</td>
+        </tr>
+        <tr>
+          <td><strong>Hiên trước &amp; 3 bậc</strong></td>
+          <td>Rộng 4.90 m × vươn <strong>2.00 m</strong></td>
+          <td class="num">~7.0 m²</td>
+          <td>Nền cao +0.45 m, 3 bậc granite ôm góc; đã thu gọn từ 2.40 m để nới rộng góc cua cho xe Raptor.</td>
+        </tr>
+        <tr>
+          <td><strong>Cửa chính (mặt tiền)</strong></td>
+          <td><strong>3.04 × 2.38 m</strong> (ảnh mẫu)<br><small>Ô CAD 35F: 1.57 × 1.25 m</small></td>
+          <td class="num">7.24 m²</td>
+          <td>Cửa nhôm kính 4 cánh lùa ở giữa mặt tiền 5.00 m; hai bên còn mỗi bên 0.98 m lam sóng xám đậm.</td>
+        </tr>
+        <tr>
+          <td><strong>Cửa sổ &amp; cửa hông (Tây-Nam)</strong></td>
+          <td>Sổ 3 cánh: <strong>2.40 × 1.50 m</strong><br>Cửa phụ 2 cánh: <strong>1.30 × 2.15 m</strong></td>
+          <td class="num">6.40 m²</td>
+          <td>Hướng nhìn thẳng ra góc thư giãn &amp; hồ cá tiểu cảnh; có 2 bậc granite phía cửa phụ.</td>
+        </tr>
+        <tr>
+          <td><strong>Mái che Raptor &amp; xe máy</strong></td>
+          <td><strong>6.20 × 5.00 m</strong><br>Cao <strong>3.10 m → 2.75 m</strong></td>
+          <td class="num">31.0 m²</td>
+          <td>Góc Đông-Bắc; khẩu độ vào 4.70 m. Đủ chứa <strong>Ford Ranger Raptor (5.36×2.21×1.93 m)</strong> + 2 xe máy.</td>
+        </tr>
+        <tr>
+          <td><strong>Sàn gỗ &amp; Pergola</strong></td>
+          <td>Sàn: <strong>5.80 × 4.20 m</strong><br>Pergola: <strong>4.00 × 3.40 m</strong> (H 2.75 m)</td>
+          <td class="num">24.4 m²</td>
+          <td>Góc Tây-Nam; gỗ nhựa ngoài trời, 13 thanh lam gỗ, 2 đèn thả, sofa chữ L + bàn trà + 2 ghế đơn.</td>
+        </tr>
+        <tr>
+          <td><strong>Hồ cá tiểu cảnh</strong></td>
+          <td><strong>2.40 × 3.40 m</strong> (H thành 0.32 m)</td>
+          <td class="num">8.2 m²</td>
+          <td>Thành granite xám, mực nước sâu 0.25 m, nối đá bước dạo về phía cửa hông nhà chính.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Bảng dự trù vật tư tạm thời (khối lượng sơ bộ)</h2>
+    <table>
+          <thead>
+            <tr>
+              <th style="width:28%">Hạng mục / Vật tư chính</th>
+              <th style="width:21%">Quy cách đề xuất</th>
+              <th style="width:18%;text-align:right">Khối lượng</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">A. Nhà chính (5.0 × 10.0 × H5.1 m + hiên trước ~7 m²) — Phương án lắp ghép</td>
+            </tr>
+            <tr><td>Thép hộp khung chính, kèo, xà gồ</td><td>100×100, 50×100, 40×80 mạ kẽm</td><td class="num">1.3 – 1.6 tấn</td><td>Cột, dầm mái, khung hiên</td></tr>
+            <tr><td>Tấm panel cách nhiệt / Cemboard</td><td>Dày 50–75 mm / 12–16 mm</td><td class="num">~130 m²</td><td>Vách bao &amp; vách ngăn</td></tr>
+            <tr><td>Tấm ốp ngang trắng ngoài trời</td><td>Xi măng giả gỗ / Smartwood</td><td class="num">~88 m²</td><td>Phủ chính mặt ngoài</td></tr>
+            <tr><td>Tấm ốp lam sóng xám đậm</td><td>Nhựa WPC / thép sơn tĩnh điện</td><td class="num">~32 m²</td><td>Điểm nhấn mặt tiền &amp; cửa</td></tr>
+            <tr><td>Tấm ốp chân tường xám đậm</td><td>Nhựa/Cemboard rãnh ngang</td><td class="num">~24 m²</td><td>Cao 0.73 m quanh chân nhà</td></tr>
+            <tr><td>Tôn lạnh chống nóng mái lệch</td><td>PU 3 lớp, sóng vuông xám</td><td class="num">~82 m²</td><td>Gồm diềm vươn 0.48 m + mái hiên</td></tr>
+            <tr><td>Cửa nhôm kính Xingfa (hệ 55/93)</td><td>Kính cường lực 8 mm</td><td class="num">~21 m²</td><td>Cửa chính, cửa hông, các cửa sổ</td></tr>
+            <tr><td>Đá granite mặt hiên &amp; bậc tam cấp</td><td>Granite xám đậm khò nhám</td><td class="num">~16 m²</td><td>3 bậc trước + 2 bậc hông</td></tr>
+            <tr><td>Gạch lát nền trong nhà</td><td>Porcelain 60×60 hoặc 80×80</td><td class="num">~54 m²</td><td>Tính dư ~8% hao hụt</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">B. Nếu đổi sang xây tường gạch kiên cố (tham khảo)</td>
+            </tr>
+            <tr><td>Gạch tuynel xây tường</td><td>Gạch 4 lỗ / 2 lỗ</td><td class="num">9 500 – 11 500 viên</td><td>Bao gồm tường ngăn</td></tr>
+            <tr><td>Xi măng PCB40</td><td>Bao 50 kg</td><td class="num">85 – 110 bao</td><td>Móng, giằng, xây, tô</td></tr>
+            <tr><td>Cát xây/tô &amp; đá 1×2</td><td>Cát sạch, đá xanh</td><td class="num">18–22 m³ / 8–10 m³</td><td>Móng đơn đất cứng</td></tr>
+            <tr><td>Thép xây dựng (D6–D16)</td><td>CB300 / CB400</td><td class="num">1.1 – 1.4 tấn</td><td>Móng, cột, đà kiềng, lanh tô</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">C. Sân bê tông trắng chịu tải Ford Ranger Raptor (~210 m²)</td>
+            </tr>
+            <tr><td>Bê tông tươi mác 250</td><td>Đổ dày 10–12 cm</td><td class="num">23 – 26 m³</td><td>Khu vực đường xe chạy dày 12 cm</td></tr>
+            <tr><td>Lưới thép hàn D6 a200</td><td>Tấm/cuộn mạ kẽm</td><td class="num">~220 m²</td><td>Chống nứt do tải xe 2.4 tấn</td></tr>
+            <tr><td>Bạt lót + bột tăng cứng / sơn trắng</td><td>Nilon chống mất nước + xoa mặt</td><td class="num">~215 m²</td><td>Cắt khe co giãn 2×2 m</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">D. Tường rào (~65.3 m) &amp; Cổng chính (3.71 m)</td>
+            </tr>
+            <tr><td>Gạch xây chân rào (cao 0.90 m)</td><td>Gạch tuynel / gạch block</td><td class="num">3 800 – 4 200 viên</td><td>Chu vi trừ lỗ mở cổng</td></tr>
+            <tr><td>Xi măng + cát tô tường rào</td><td>Bao 50 kg + cát xây/tô</td><td class="num">45–55 bao / 8 m³</td><td>Gồm cả 2 trụ cổng 440×440</td></tr>
+            <tr><td>Thép hộp khung rào &amp; cánh cổng</td><td>Hộp 40×80, 20×40 sơn tĩnh điện</td><td class="num">850 – 1 050 kg</td><td>Tùy chọn thêm mô-tơ cổng trượt</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">E. Mái che Raptor (6.20 × 5.00 m = 31 m²)</td>
+            </tr>
+            <tr><td>Thép hộp cột, dầm &amp; xà gồ</td><td>100×100, 50×100, 40×80 mạ kẽm</td><td class="num">420 – 520 kg</td><td>4 cột, khẩu độ vào 4.70 m</td></tr>
+            <tr><td>Tấm polycarbonate đặc / tôn cách nhiệt</td><td>Poly 5–6 mm hoặc tôn PU xám</td><td class="num">~34 m²</td><td>Khuyến nghị tôn PU mát xe hơn</td></tr>
+            <tr><td>Đèn LED ốp trần chống nước</td><td>18–24W, IP65 ánh sáng vàng</td><td class="num">2 bộ</td><td>Gắn dưới giàn mái che</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">F. Không gian thư giãn &amp; Hồ cá tiểu cảnh (Tây-Nam)</td>
+            </tr>
+            <tr><td>Sàn gỗ nhựa WPC ngoài trời</td><td>Tấm rỗng/đặc 25×140 mm</td><td class="num">~27 m²</td><td>Sàn thực 24.4 m² + hao hụt 10%</td></tr>
+            <tr><td>Khung xương thép sàn + Pergola</td><td>Hộp 40×40, 100×100 sơn xám</td><td class="num">~380 kg</td><td>Gồm 4 cột pergola H2.75 m</td></tr>
+            <tr><td>Thanh lam gỗ nhựa Pergola</td><td>50×100 mm, dài 3.4 m</td><td class="num">13 thanh (~44 md)</td><td>Gắn phía trên tạo bóng sọc nắng</td></tr>
+            <tr><td>Vật tư hồ cá (2.40 × 3.40 m)</td><td>Chống thấm + đá granite + lọc</td><td class="num">16 m² / 4.5 m² / 1 bộ</td><td>Gồm máy bơm tuần hoàn &amp; ống thoát</td></tr>
+
+            <tr>
+              <td colspan="4" style="background:#f8fafc;font-weight:700;color:#0369a1">G. Điện nước cơ bản (M&amp;E)</td>
+            </tr>
+            <tr><td>Tủ điện tổng, CB/RCBO &amp; dây dẫn</td><td>Dây Cadivi 2.5–6.0 mm², ống ruột gà</td><td class="num">1 hệ</td><td>Chia riêng tuyến nhà, cổng, sân</td></tr>
+            <tr><td>Đèn ngoại thất &amp; nội thất</td><td>Đèn hắt tường 2 đầu, đèn trụ cổng, thả</td><td class="num">12 – 16 bộ</td><td>Đồng bộ phong cách ảnh mẫu</td></tr>
+            <tr><td>Ống cấp/thoát, bể tự hoại &amp; bồn nước</td><td>Bể 1 500–2 000 L, bồn Inox 1 000–1 500 L</td><td class="num">1 bộ</td><td>Kèm hố ga thoát nước mưa sân</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div>
+        <h2>3. Khái toán chi phí (tham khảo 2025–2026)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th style="text-align:right">Ước tính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Nhà chính — Phương án lắp ghép (50 m² + hiên)</td><td class="num">230 – 310 tr</td></tr>
+            <tr><td>Nhà chính — Phương án xây gạch (quy đổi ~65 m²)</td><td class="num">350 – 440 tr</td></tr>
+            <tr><td>Sân bê tông trắng chịu tải (~210 m²)</td><td class="num">75 – 100 tr</td></tr>
+            <tr><td>Tường rào (~65.3 m) + Cổng chính 3.71 m</td><td class="num">105 – 150 tr</td></tr>
+            <tr><td>Mái che Raptor 6.2×5.0 m (tôn/poly)</td><td class="num">40 – 60 tr</td></tr>
+            <tr><td>Góc thư giãn (sàn + pergola + hồ cá + bàn ghế)</td><td class="num">100 – 148 tr</td></tr>
+            <tr><td>Nội thất cơ bản trong nhà</td><td class="num">60 – 120 tr</td></tr>
+            <tr class="total"><td>Tổng trọn gói (nhà lắp ghép)</td><td class="num">~610 – 880 tr</td></tr>
+            <tr class="total"><td>Tổng trọn gói (nhà xây gạch)</td><td class="num">~730 tr – 1.0 tỷ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>4. Ghi chú thi công &amp; tối ưu</h2>
+        <div class="note" style="margin-top:0">
+          <ul>
+            <li><strong>Cổng cho xe Raptor:</strong> dùng cổng trượt ngang (lùa ray) hoặc mở rộng lọt lòng từ <code>3.27 m</code> lên <code>3.8–4.0 m</code> để đánh lái vào thẳng một lượt.</li>
+            <li><strong>Chiến lược đỗ xe:</strong> sân trước lọt lòng <code>4.00 m</code> nên xe Raptor đi theo phương án <strong>vào thẳng – lùi ra</strong> (hoặc lùi chuồng – ra thẳng).</li>
+            <li><strong>Tiết kiệm chi phí (~150–250 tr):</strong> chỉ xây rào đẹp mặt Bắc, 3 mặt giáp vườn cà phê/tiêu/sầu riêng dùng trụ bê tông + lưới B40; mái che xe lợp tôn xốp cách nhiệt vừa mát vừa rẻ hơn poly.</li>
+            <li><strong>Lưu ý số liệu vật tư:</strong> bảng trên là <strong>dự trù tạm thời</strong> bóc tách từ kích thước 3D &amp; CAD (chưa gồm mặt bằng chi tiết phòng ngủ/WC và khảo sát nền đất). Khi thi công cần bóc lại theo bản vẽ kết cấu chính thức.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

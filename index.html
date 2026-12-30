@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô hình 3D Nhà Cấp 4 Hiện Đại — 5.0m × 10.0m × 5.1m</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="hud-header">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>Nhà cấp 4 hiện đại</h1>
+        <p>5.0m × 10.0m × 5.1m &nbsp;|&nbsp; Chuẩn hướng CAD (Drawing1.dwg)</p>
+      </div>
+    </div>
+    <div class="cad-badge" id="cad-summary">
+      Cổng chính: <strong>3.71m (lọt lòng 3.27m)</strong> &nbsp;•&nbsp; Cửa chính: <strong>3.04×2.38m</strong> &nbsp;•&nbsp; Mái che xe: <strong>6.20×5.00m (Raptor 5.36m)</strong>
+    </div>
+  </header>
+
+  <aside class="hud-panel">
+    <div class="panel-section">
+      <div class="section-label">Góc nhìn Camera</div>
+      <div class="btn-grid">
+        <button class="btn active" data-view="hero">Phối cảnh (như ảnh)</button>
+        <button class="btn" data-view="gate">Từ cổng lớn</button>
+        <button class="btn" data-view="plan">Mặt bằng CAD</button>
+        <button class="btn" data-view="aerial">Toàn cảnh 3/4</button>
+        <button class="btn" data-view="side">Mặt bên hông</button>
+        <button class="btn" data-view="carport">Mái che xe</button>
+        <button class="btn" data-view="lounge">Góc thư giãn</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Hiển thị & Ánh sáng</div>
+      <div class="toggle-list">
+        <label class="toggle">
+          <input type="checkbox" id="toggle-dims" checked />
+          <span>Kích thước & nhãn CAD</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-sunset" />
+          <span>Chế độ Hoàng hôn</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-gate-open" />
+          <span>Mở cổng lớn</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-roof" />
+          <span>Ẩn mái (xem mặt bằng)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-carport" checked />
+          <span>Hiển thị mái che xe</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-lounge" checked />
+          <span>Hiển thị góc thư giãn</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-orchard" checked />
+          <span>Vườn cà phê, hồ tiêu, sầu riêng</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <button class="btn btn-primary" id="btn-export-glb">
+        Tải file 3D (.GLB)
+      </button>
+      <div class="btn-row-2">
+        <a class="btn btn-secondary" href="./ho-so-mat-bang-thong-so.html" target="_blank">Bản vẽ 2D &amp; Vật tư</a>
+        <a class="btn btn-secondary" href="./so-do-bo-tri-tong-the.dxf" download="so-do-bo-tri-tong-the.dxf">Tải CAD (.DXF)</a>
+      </div>
+      <div class="hint" id="export-status">Chuột trái: xoay &nbsp;•&nbsp; Cuộn: zoom &nbsp;•&nbsp; Chuột phải: kéo</div>
+    </div>
+  </aside>
+
+  <div class="compass-widget" title="Hướng Bắc theo bản vẽ CAD">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="rgba(18,24,33,0.72)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+      <polygon points="32,8 38,32 32,27 26,32" fill="#f97316"/>
+      <polygon points="32,56 38,32 32,37 26,32" fill="#94a3b8"/>
+      <text x="32" y="21" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="system-ui">B</text>
+      <text x="32" y="51" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="system-ui">N</text>
+      <text x="12" y="35" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="system-ui">T</text>
+      <text x="52" y="35" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="system-ui">Đ</text>
+    </svg>
+  </div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Đang dựng mô hình 3D chuẩn CAD...</p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
