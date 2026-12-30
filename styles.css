@@ -92,7 +92,7 @@ html, body {
   width: 268px;
   padding: 14px;
   border-radius: 16px;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.84);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 12px 36px rgba(15, 23, 42, 0.28);
@@ -100,6 +100,59 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.hud-panel.collapsed {
+  display: none;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.panel-close-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.panel-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.panel-open-btn {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 12;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(12px);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+.panel-open-btn.hidden {
+  display: none;
 }
 
 .panel-section {
@@ -257,5 +310,7 @@ a.btn-secondary {
   .hud-panel {
     width: calc(100% - 32px);
     max-width: 340px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
   }
 }

@@ -1831,8 +1831,28 @@ function goToView(key) {
   });
 }
 
+const hudPanel = document.getElementById('hud-panel');
+const btnPanelClose = document.getElementById('btn-panel-close');
+const btnPanelOpen = document.getElementById('btn-panel-open');
+
+function setPanelCollapsed(collapsed) {
+  hudPanel.classList.toggle('collapsed', collapsed);
+  btnPanelOpen.classList.toggle('hidden', !collapsed);
+}
+
+btnPanelClose.addEventListener('click', () => setPanelCollapsed(true));
+btnPanelOpen.addEventListener('click', () => setPanelCollapsed(false));
+
+// Auto-collapse control panel on phones so the 3D house opens full-screen
+if (window.innerWidth <= 768) {
+  setPanelCollapsed(true);
+}
+
 document.querySelectorAll('[data-view]').forEach(btn => {
-  btn.addEventListener('click', () => goToView(btn.dataset.view));
+  btn.addEventListener('click', () => {
+    goToView(btn.dataset.view);
+    if (window.innerWidth <= 768) setPanelCollapsed(true);
+  });
 });
 
 /* ============================================================================
